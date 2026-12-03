@@ -2,14 +2,14 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
+import { siteConfig } from "@/config/site";
 
 export default function IndexPage() {
 	return (
 		<section className="space-y-6 pt-6 pb-8 md:pt-10 md:pb-12 lg:py-32">
 			<div className="container flex max-w-5xl flex-col items-center gap-4 text-center">
-				{/* リンク先はレクチャー 9 で config/site.ts に移す */}
 				<Link
-					href="https://x.com"
+					href={siteConfig.links.x}
 					className="rounded-2xl bg-muted px-4 py-1.5 text-sm font-medium"
 					target="_blank"
 					rel="noreferrer"
@@ -28,7 +28,7 @@ export default function IndexPage() {
 						はじめる
 					</Link>
 					<Link
-						href="https://github.com/haruharukik0210-cpu/post-writer"
+						href={siteConfig.links.github}
 						className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
 						target="_blank"
 						rel="noreferrer"
