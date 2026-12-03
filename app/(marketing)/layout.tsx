@@ -1,9 +1,30 @@
+import Link from "next/link";
+
+import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
+
 export default function MarketingLayout({
   children,
 }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-screen flex-col">
-      {/* ヘッダー（レクチャー 10 で作る） */}
+      <header className="container z-40 bg-background">
+        <div className="flex h-20 items-center justify-between py-6">
+          {/* ナビゲーション（レクチャー 11 で作る） */}
+          <div />
+          <nav>
+            <Link
+              href="/login"
+              className={cn(
+                buttonVariants({ variant: "secondary", size: "sm" }),
+                "px-4",
+              )}
+            >
+              ログイン
+            </Link>
+          </nav>
+        </div>
+      </header>
       <main className="flex-1">{children}</main>
       {/* フッター（レクチャー 21 で作る） */}
     </div>
