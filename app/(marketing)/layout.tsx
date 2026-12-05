@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
-import MainNav from "@/components/main-nav";
+import MainNav from "@/components/MainNav";
 import { marketingConfig } from "@/config/marketing";
 
 export default function MarketingLayout({
