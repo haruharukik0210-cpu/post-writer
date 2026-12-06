@@ -6,6 +6,7 @@ import MainNav from "@/components/MainNav";
 import { marketingConfig } from "@/config/marketing";
 import SiteFooter from "@/components/SiteFooter";
 
+
 export default function MarketingLayout({ children }: LayoutProps<"/">) {
 	return (
 		<div className="flex min-h-screen flex-col">
