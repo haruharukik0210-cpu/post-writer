@@ -4,8 +4,8 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* taxonomy（Tailwind v3）の container 設定を v4 で再現する
-   v4 の container は中央寄せと左右の余白がないため */
+/* container を中央寄せにして、左右に余白をつける
+   Tailwind v4 の container には、中央寄せと左右の余白がないため */
 @utility container {
   margin-inline: auto;
   padding-inline: 2rem;
