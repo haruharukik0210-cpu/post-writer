@@ -42,3 +42,6 @@ next-env.d.ts
 
 # 手元だけのメモ（GitHub には上げない）
 /docs/
+
+# velite（content/ から自動で作られるファイル）
+.velite
