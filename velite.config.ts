@@ -9,8 +9,8 @@ const posts = defineCollection({
     title: s.string(),
     description: s.string().optional(),
     date: s.isodate(),
-    images: s.string(),
-    published: s.boolean(),
+    image: s.string(),
+    published: s.boolean().default(true),
     slug: s.path().transform((path) => `/${path}`),
   }),
 });
