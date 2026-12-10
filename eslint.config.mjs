@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Velite が自動で作るファイル
+    ".velite/**",
   ]),
 ]);
 
