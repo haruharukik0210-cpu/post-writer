@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 import { buttonVariants } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
+import { Icon } from "./icon";
 
 export default function UserAuthForm() {
 	return (
@@ -25,7 +26,8 @@ export default function UserAuthForm() {
 				</div>
 			</div>
 			<button className={cn(buttonVariants({ variant: "outline" }))}>
-				github
+				<Icon.github className="mr-2" />
+                github
 			</button>
 		</div>
 	);
