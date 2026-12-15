@@ -10,6 +10,7 @@ import { useState } from "react";
 
 export default function UserAuthForm() {
 	const [isGithubLoading, setIsGithubLoading] = useState<boolean>(false);
+	const [isGoogleLoading, setIsGoogleLoading] = useState<boolean>(false);
 
 	return (
 		<div className="grid gap-6">
@@ -31,20 +32,36 @@ export default function UserAuthForm() {
 					<span className="text-muted-foreground px-2 bg-background">または</span>
 				</div>
 			</div>
-			<button
-				className={cn(buttonVariants({ variant: "outline" }))}
-				onClick={() => {
-					setIsGithubLoading(true);
-					signIn("github");
-				}}
-			>
-				{isGithubLoading ? (
-					<Icon.spinner className="mr-2 animate-spin" />
-				) : (
-					<Icon.github className="mr-2" />
-				)}
-				github
-			</button>
+			<div className="flex flex-col gap-2">
+				<button
+					className={cn(buttonVariants({ variant: "outline" }))}
+					onClick={() => {
+						setIsGithubLoading(true);
+						signIn("github");
+					}}
+				>
+					{isGithubLoading ? (
+						<Icon.spinner className="mr-2 animate-spin" />
+					) : (
+						<Icon.github className="mr-2" />
+					)}
+					GitHub
+				</button>
+				<button
+					className={cn(buttonVariants({ variant: "outline" }))}
+					onClick={() => {
+						setIsGoogleLoading(true);
+						signIn("google");
+					}}
+				>
+					{isGoogleLoading ? (
+						<Icon.spinner className="mr-2 animate-spin" />
+					) : (
+						<Icon.google className="mr-2" />
+					)}
+					Google
+				</button>
+			</div>
 		</div>
 	);
 }
