@@ -16,10 +16,8 @@ export default function Register() {
 				ログイン
 			</Link>
 
-			{/* 左半分：色だけのパネル（スマホでは隠す） */}
 			<div className="hidden h-full bg-muted lg:block" />
 
-			{/* 右半分：フォーム */}
 			<div className="lg:p-8">
 				<div className="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]">
 					<div className="space-y-2 text-center">
