@@ -13,6 +13,10 @@ jobs:
   check:
     name: Lint & Build
     runs-on: ubuntu-latest # GitHub が用意する Linux のパソコンで動かす
+    # Prisma の設定ファイルを読むために必要なダミーの接続先（DB にはつながない）
+    env:
+      DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+      DIRECT_URL: postgresql://ci:ci@localhost:5432/ci
 
     steps:
       # 1. リポジトリのコードを取ってくる
@@ -24,7 +28,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm # ダウンロードしたライブラリを保存して、2回目以降を速くする
 
-      # 3. package-lock.json どおりにライブラリを入れる
+      # 3. package-lock.json どおりにライブラリを入れる（postinstall で Prisma のコードも作る）
       - run: npm ci
 
       # 4. Lint（エラーが1件でもあると失敗）

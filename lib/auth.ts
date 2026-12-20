@@ -1,6 +1,8 @@
 import NextAuth, { type NextAuthOptions } from "next-auth";
 import GithubProvider from "next-auth/providers/github";
 import GoogleProvider from "next-auth/providers/google";
+import { PrismaAdapter } from "@next-auth/prisma-adapter";
+import { db } from "@/lib/db";
 
 export const authOptions: NextAuthOptions = {
 	// Configure one or more authentication providers
@@ -15,21 +17,24 @@ export const authOptions: NextAuthOptions = {
 		}),
 		// ...add more providers here
 	],
-    pages: {
-        signIn: "/login",
+	adapter: PrismaAdapter(db),
+	pages: {
+		signIn: "/login",
+	},
+	callbacks: {
+		async session({ token, session }) {
+			if (token) {
+				session.user.id = token.id;
+				session.user.name = token.name;
+				session.user.email = token.email;
+				session.user.image = token.picture;
+			}
 
-    },
-    callbacks: {
-        async session({token, session}) {
-            if (token) {
-                session.user.id = token.id;
-                session.user.name = token.name;
-                session.user.email = token.email;
-                session.user.image = token.picture;
-            }
-
-            return session;
-        }
+			return session;
+		},
+	},
+    session: {
+        strategy: "jwt"
     }
 };
 

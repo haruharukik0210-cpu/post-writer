@@ -45,3 +45,5 @@ next-env.d.ts
 
 # velite（content/ から自動で作られるファイル）
 .velite
+
+/lib/generated/prisma
