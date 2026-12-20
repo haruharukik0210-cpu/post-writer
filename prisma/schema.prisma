@@ -24,7 +24,8 @@ model Account {
   scope               String?
   id_token            String?  @db.Text
   session_state       String?
-  token_type          String?   
+  token_type          String?
+  refresh_token_expires_in Int?
   createdAt          DateTime  @default(now()) @map(name: "created_at")
   updatedAt          DateTime  @default(now()) @map(name: "updated_at")
   user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
