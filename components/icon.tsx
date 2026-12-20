@@ -1,4 +1,4 @@
-import { Loader2, type LucideProps } from "lucide-react";
+import { ArrowRight, CreditCard, FileText, Loader2, Plus, Settings, type LucideProps } from "lucide-react";
 
 // lucide にないので、GitHub のロゴを SVG で用意する
 function GitHub(props: LucideProps) {
@@ -35,5 +35,10 @@ function Google(props: LucideProps) {
 export const Icon = {
 	spinner: Loader2,
 	github: GitHub, // 動画の Github の代わり
-    google: Google,
+	google: Google,
+	post: FileText,
+	billing: CreditCard,
+	settings: Settings,
+	arrowRight: ArrowRight,
+	add: Plus,
 };
