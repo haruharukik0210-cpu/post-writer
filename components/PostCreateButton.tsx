@@ -4,6 +4,7 @@ import { cn } from "cn";
 import { ButtonProps, buttonVariants } from "./ui/button";
 import { useState } from "react";
 import { Icon } from "./icon";
+import { useRouter } from "next/navigation";
 
 type PostCreateButtonProps = ButtonProps;
 
@@ -13,8 +14,28 @@ export default function PostCreateButton({
 	...props
 }: PostCreateButtonProps) {
 	const [isLoading, setIsLoading] = useState(false);
+	const Router = useRouter();
 
-	const onclick = async () => {};
+	const onclick = async () => {
+		setIsLoading(true);
+		const response = await fetch("/api/posts", {
+			method: "POST",
+			headers: {
+				"Content-type": "application/json",
+			},
+			body: JSON.stringify({
+				title: "Untitled Post",
+			}),
+		});
+
+		setIsLoading(false);
+		if (!response.ok) {
+			return;
+		}
+
+		const post = await response.json();
+		Router.push(`/editor/${post.id}`);
+	};
 
 	return (
 		<button
@@ -24,8 +45,8 @@ export default function PostCreateButton({
 				className,
 			)}
 			onClick={onclick}
-            disabled={isLoading}
-            {...props}
+			disabled={isLoading}
+			{...props}
 		>
 			{isLoading ? (
 				<Icon.spinner className="animate-spin mr-2 h-4 w-4" />
