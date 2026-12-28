@@ -10,7 +10,6 @@ type DashboardNavProps = {
 };
 export default function DashboardNav({ items }: DashboardNavProps) {
     const path = usePathname();
-    console.log(path);
 
     if(!items.length) {
         return null;
