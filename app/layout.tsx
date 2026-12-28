@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
+import { Toaster } from "@/components/ui/sonner"
 
 const geistSans = Noto_Sans_JP({
 	variable: "--font-sans",
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 			{/* ブラウザの拡張機能（ColorZilla など）が body に属性を足しても、警告を出さない */}
 			<body className="min-h-full flex flex-col" suppressHydrationWarning>
 				{children}
+				<Toaster />
 			</body>
 		</html>
 	);
