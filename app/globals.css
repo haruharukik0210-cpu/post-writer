@@ -139,3 +139,13 @@
     @apply font-sans;
   }
 }
+
+/* 記事エディタ：Tailwind が見出しの大きさを消すので、付け直す */
+@layer components {
+  #editor h1.ce-header { @apply text-4xl font-bold; }
+  #editor h2.ce-header { @apply text-3xl font-bold; }
+  #editor h3.ce-header { @apply text-2xl font-bold; }
+  #editor h4.ce-header { @apply text-xl font-bold; }
+  #editor h5.ce-header { @apply text-lg font-bold; }
+  #editor h6.ce-header { @apply text-base font-bold; }
+}
