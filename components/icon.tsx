@@ -1,4 +1,4 @@
-import { ArrowRight, CreditCard, FileText, Loader2, Plus, Settings, type LucideProps } from "lucide-react";
+import { ArrowRight, CreditCard, EllipsisVertical, FileText, Loader2, Plus, Settings, type LucideProps } from "lucide-react";
 
 // lucide にないので、GitHub のロゴを SVG で用意する
 function GitHub(props: LucideProps) {
@@ -41,4 +41,5 @@ export const Icon = {
 	settings: Settings,
 	arrowRight: ArrowRight,
 	add: Plus,
+	ellipsis: EllipsisVertical,
 };
