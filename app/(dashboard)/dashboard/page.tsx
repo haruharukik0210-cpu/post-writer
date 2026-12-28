@@ -33,12 +33,16 @@ export default async function DashboardPage() {
 			<DashBoardHeader heading="記事作成" text="記事の作成と管理">
 				<PostCreateButton />
 			</DashBoardHeader>
-			<div>
-				<div className="divide-y border rounded-md">
-					{posts.map((post) => (
-						<PostItem key={post.id} post={post}></PostItem>
-					))}
-				</div>
+			<div className="mt-5">
+				{posts.length > 0 ? (
+					<div className="divide-y border rounded-md">
+						{posts.map((post) => (
+							<PostItem key={post.id} post={post}></PostItem>
+						))}
+					</div>
+				) : (
+					<div>投稿がありません。</div>
+				)}
 			</div>
 		</DashBoardShell>
 	);
