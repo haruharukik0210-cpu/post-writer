@@ -38,6 +38,7 @@ export async function POST(req: NextRequest) {
 		if (err instanceof z.ZodError) {
 			return NextResponse.json(null, { status: 422 });
 		}
+		console.error(err);
 		return NextResponse.json(null, { status: 500 });
 	}
 }
