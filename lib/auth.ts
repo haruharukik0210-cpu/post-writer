@@ -6,14 +6,18 @@ import { db } from "@/lib/db";
 
 export const authOptions: NextAuthOptions = {
 	// Configure one or more authentication providers
+	// allowDangerousEmailAccountLinking：同じメールアドレスなら、GitHub でも Google でも同じユーザーとして入れる
+	// メールの持ち主を確認しているサービスだけに付ける（ログイン方法を足すときは見直す）
 	providers: [
 		GithubProvider({
 			clientId: process.env.GITHUB_ID!,
 			clientSecret: process.env.GITHUB_SECRET!,
+			allowDangerousEmailAccountLinking: true,
 		}),
 		GoogleProvider({
 			clientId: process.env.GOOGLE_ID!,
 			clientSecret: process.env.GOOGLE_SECRET!,
+			allowDangerousEmailAccountLinking: true,
 		}),
 		// ...add more providers here
 	],
