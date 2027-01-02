@@ -31,7 +31,7 @@ export default function PostCreateButton({
 			});
 
 			if (!response.ok) {
-				throw new Error("記事の作成に失敗しました"); // catch に飛ばす
+				throw new Error("記事の作成に失敗しました");
 			}
 
 			const post = await response.json();
@@ -42,7 +42,7 @@ export default function PostCreateButton({
 				description: "記事を作成できません。",
 			});
 		} finally {
-			setIsLoading(false); // 成功でも失敗でも必ず通る
+			setIsLoading(false);
 		}
 	};
 
